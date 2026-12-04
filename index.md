@@ -20,8 +20,8 @@ This website showcases my **Semester Project**, **Practice 09 Portfolio Project*
 ### Featured Project 1 (Semester Project): First-Order Delivery Experience & 180-Day Repeat Purchasing in Brazil
 
 - **Project Status**: **Completed** (December 2026 · Class B · Team 05 · Pair 13)
-- **Project Repository**: https://github.com/wangcui92/data-science-project
-- **Technical Demo Video (≤ 5 min)**: https://youtu.be/qYd0W9C7bNk
+- **Project Repository**: [View the code and README (`wangcui92/data-science-project`)](https://github.com/wangcui92/data-science-project)
+- **Technical Demo Video (≤ 5 min)**: [Watch Technical Walkthrough on YouTube](https://youtu.be/qYd0W9C7bNk)
 - **Datasets**: Brazilian E-Commerce Public Dataset by Olist (`99,441` raw orders, 2016–2018; primary) & UCI Online Retail II (`1,067,371` UK transaction lines; separate reference, never pooled)
 
 #### 1. Research Question
@@ -43,7 +43,7 @@ This website showcases my **Semester Project**, **Practice 09 Portfolio Project*
 ### Featured Project 2 (Practice 09): E-commerce User Growth, Repurchase and Retention Analysis
 
 - **Project Status**: Completed
-- **Project Repository**: https://github.com/wangcui92/data-science-project
+- **Project Repository**: [View the code and README (`wangcui92/data-science-project`)](https://github.com/wangcui92/data-science-project)
 - **Dataset**: Brazilian E-Commerce Public Dataset by Olist on Kaggle (~100,000 real orders from 2016 to 2018)
 
 #### 1. Research Questions
@@ -94,17 +94,16 @@ Potential Loyalists and About-to-Sleep customers together account for 78.0% of r
 
 ### Additional Coursework Repository (Assignments 01 & 02 / Labs)
 
-- **Repository**: https://github.com/wangcui92/CISC7204-MC641431-2026GitHub
+- **Repository**: [View `wangcui92/CISC7204-MC641431-2026GitHub` on GitHub](https://github.com/wangcui92/CISC7204-MC641431-2026GitHub)
 - **Highlights**: Includes *Assignment 01 Preliminary Project Proposal & Macau Tourism Carrying Capacity / CPI Analysis*, *Lab 01 Used Cars Pricing*, *Lab 02 Laptop Pricing*, and *Module 06 Practice & Final Projects*.
 
 ---
 
 ### Peer Review and Improvement
 
-I asked a classmate to review my portfolio draft and made concrete improvements based on their feedback:
-1. Clarified that the cohort retention heatmap X-axis represents months elapsed since the first order.
-2. Added domain context explaining why Olist's durable-goods B2C marketplace naturally exhibits a ~1.58%–3% repeat rate.
-3. Expanded the portfolio with our finalized **Semester Project** (`48,594` frozen landmark cohort, Wilson CIs, PR-AP model comparison, sensitivity checks, and a ≤5-minute technical Demo Video walkthrough).
+I asked a classmate to review my portfolio draft and committed concrete improvements based on their feedback:
+1. Clarified that the cohort retention heatmap X-axis represents months elapsed since the first order and added domain context explaining why Olist's durable-goods B2C marketplace naturally exhibits a ~1.58%–3% repeat rate — documented in [commit `4b547a2`](https://github.com/wangcui92/data-science-portfolio/commit/4b547a2) (*"Enhance index.md: improve cohort retention interpretation and add durable goods business context based on peer review feedback"*).
+2. Expanded the portfolio with our finalized **Semester Project** (`48,594` frozen landmark cohort, Wilson CIs, PR-AP model comparison, sensitivity checks, and a ≤5-minute technical Demo Video walkthrough) in [commit `38aeab9`](https://github.com/wangcui92/data-science-portfolio/commit/38aeab9), and converted all repository/video links to explicit clickable hyperlinks.
 
 ### Future Development
 
