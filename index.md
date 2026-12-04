@@ -1,29 +1,54 @@
-### Wang Cui | Data Science Portfolio
+### Wang Cui (`MC64143`) | Data Science Portfolio
 
 ### About Me
 
-I am Wang Cui, a university student learning data science and business analytics. I enjoy exploring real-world data, writing clean Python code, and finding practical answers to everyday business questions.
+I am **Wang Cui (`MC64143`)**, a postgraduate student studying data science and business analytics in **CISC7204: Data Science and Data Visualization** (Class B · Team 05 · Pair 13) at the University of Macau. I enjoy exploring real-world retail datasets, building reproducible Python data pipelines, and communicating honest statistical evidence through clear visualizations.
 
-This website showcases my coursework projects and technical skills.
+This website showcases my **Semester Project**, **Practice 09 Portfolio Project**, and **Coursework Repositories**.
+
+---
 
 ### Technical Skills
 
-- Programming: Python, SQL (MySQL)
-- Data Analysis & Processing: pandas, NumPy
-- Data Visualization: Matplotlib, Seaborn
-- Tools & Workflow: Jupyter Notebook, Git, Markdown
+- **Programming & Data Engineering**: Python, SQL (MySQL), multi-table joins, automated cleaning pipelines, data dictionaries & schema auditing
+- **Data Analysis & Machine Learning**: `pandas`, `NumPy`, `scikit-learn` (Logistic Regression, Random Forest, training-only pipelines), PR-AUC / Average Precision, 95% Wilson confidence intervals, time-block bootstrap resampling, probability calibration
+- **Data Visualization & Storytelling**: `Matplotlib`, `Seaborn`, Alberto Cairo's visual design guidelines (*Truthful, Functional, Beautiful, Insightful*)
+- **Tools & Workflow**: JupyterLab / Jupyter Notebook, Git, GitHub Pages, Markdown
 
-### Featured Project
+---
 
-#### E-commerce User Growth, Repurchase and Retention Analysis
+### Featured Project 1 (Semester Project): First-Order Delivery Experience & 180-Day Repeat Purchasing in Brazil
 
-- Project Status: Completed
-- Project Repository: https://github.com/wangcui92/data-science-project
-- Dataset: Brazilian E-Commerce Public Dataset by Olist on Kaggle (~100,000 real orders from 2016 to 2018)
+- **Project Status**: **Completed** (December 2026 · Class B · Team 05 · Pair 13)
+- **Project Repository**: https://github.com/wangcui92/data-science-project
+- **Technical Demo Video (≤ 5 min)**: https://youtu.be/qYd0W9C7bNk
+- **Datasets**: Brazilian E-Commerce Public Dataset by Olist (`99,441` raw orders, 2016–2018; primary) & UCI Online Retail II (`1,067,371` UK transaction lines; separate reference, never pooled)
+
+#### 1. Research Question
+> *Among Olist customers who had no other observed eligible purchase within 14 days after their first delivered order, to what extent do first-order delivery duration, delivery lateness, voucher payment share, and review scores (all available by Day 14) predict whether the customer makes another purchase within the next 180 days, after controlling for basic order and geographic characteristics?*
+
+#### 2. Key Visualizations & Findings
+
+![Overall 180-Day Repeat Rate with 95% Wilson CI](images/fig_16_1_overall_wilson.png)
+
+![Held-Out Test Average Precision and Sensitivity Checks](images/fig_frozen_ap_and_sensitivity.png)
+
+- **Leakage-Free Landmark Cohort (`n = 48,594`)**: Starting from `99,441` raw orders (`96,470` valid delivered orders across `93,350` unique customers), enforcing a strict post-delivery Day-14 landmark and full 180-day follow-up prior to `31 August 2018` yields `48,594` eligible customers with **`769` repeat purchasers (`1.58%`, 95% Wilson CI `[1.48%, 1.70%]`)**, while systematically accounting for `44,756` (`48%`) exclusions.
+- **Honest Weak-Signal Finding**: On the chronologically held-out test set (`n = 9,718`; `144` repeat buyers, `1.48%` prevalence), adding Day-14 experience features lifts Logistic Regression Average Precision from **`0.0199`** (controls-only) to **`0.0201`** (**`+0.0002`**, 95% time-block bootstrap CI **`[-0.0006, 0.0012]`** crossing zero), while Random Forest reaches **`0.0182`** and the dummy baseline is **`0.0148`**. Sensitivity checks confirm robustness: removing reviews gives AP **`0.0206`**, and a 90-day horizon gives AP **`0.0115`**.
+- **My Role (`Pair 13`)**: Led data acquisition, provenance logging, `DATA_DICTIONARY.md`, and audit reconciliation (resolving a `48`-customer replication discrepancy and `6` `is_delayed` flag mismatches); co-built `data_cleaning_pipeline.py` and empirical presentation Slides 9–14 with LU YINHAI; independently authored all four Public Presentation Forum Q&A responses (Teams 01–04); served as Designated Scribe across four weekly meetings and Independent Reviewer of the Final Report.
+- **Key Limitation**: Enforcing complete 180-day follow-up excludes `48%` of unique delivered customers (late 2018 under-coverage), and off-platform purchases are unobserved—so 180-day non-repurchase is reported strictly as an inactivity proxy rather than permanent churn.
+
+---
+
+### Featured Project 2 (Practice 09): E-commerce User Growth, Repurchase and Retention Analysis
+
+- **Project Status**: Completed
+- **Project Repository**: https://github.com/wangcui92/data-science-project
+- **Dataset**: Brazilian E-Commerce Public Dataset by Olist on Kaggle (~100,000 real orders from 2016 to 2018)
 
 #### 1. Research Questions
 
-When running an online marketplace, getting new customers is expensive, so keeping existing customers is important. In this project, I investigated:
+When running an online marketplace, getting new customers is expensive, so keeping existing customers is important. In this exploratory project, I investigated:
 1. Sales Growth: How did sales and orders trend over time? What was the impact of major shopping events like Black Friday?
 2. Repurchase Rate: How many customers actually came back for a second purchase? How do repeat buyers compare to one-time buyers?
 3. Cohort Retention: When we group users by the month of their first purchase, how well does the platform retain them over 12 months?
@@ -31,13 +56,8 @@ When running an online marketplace, getting new customers is expensive, so keepi
 
 #### 2. Methods
 
-- Data Cleaning and Merging:
-  - Filtered for delivered orders (order_status == 'delivered') to only count completed sales and exclude canceled or unavailable orders.
-  - Converted purchase timestamps to datetime.
-  - Combined order timestamps, item details, unique customer identifiers (customer_unique_id), and translated product categories using pandas.
-- Metrics Calculation: Computed total GMV, unique customers, Average Order Value (AOV), and repeat purchase rates.
-- Cohort Retention Analysis: Tracked monthly customer retention over a 12-month window for cohorts from 2017 to 2018.
-- RFM Segmentation: Segmented customers into 8 practical groups based on median thresholds for Recency, Frequency, and Monetary value.
+- **Data Cleaning and Merging**: Filtered for delivered orders (`order_status == 'delivered'`), converted purchase timestamps to datetime, and combined order timestamps, item details, unique customer identifiers (`customer_unique_id`), and translated product categories using `pandas`.
+- **Metrics, Cohort Retention & RFM**: Computed GMV, unique customers, AOV, repeat purchase rates, 12-month cohort retention heatmaps, and 8 practical RFM segments.
 
 #### 3. Visualizations and Key Findings
 
@@ -45,58 +65,49 @@ When running an online marketplace, getting new customers is expensive, so keepi
 
 ![Customer Base and Spending Comparison](images/repurchase_analysis.png)
 
-Only 2.98% (2,742 people) of customers made more than one purchase, while 97.02% of users bought just once and never returned. 
-
-This low repurchase rate is influenced by the platform's product categories, which mainly focus on durable goods like furniture, watches, and home decor, rather than high-frequency consumables like fresh food or daily necessities.
-
-However, the customers who do come back spend an average of 265.80 reais, almost twice as much as the one-time buyers (137.14 reais). Even though repeat customers make up a tiny fraction of all users, their lifetime value is significantly higher.
+Only 2.98% (2,742 people) of customers made more than one purchase, while 97.02% of users bought just once and never returned. However, repeat customers spend an average of 265.80 BRL—almost twice as much as one-time buyers (137.14 BRL).
 
 ##### Finding 2: Retention is Low Overall, but Black Friday Wakes Up Past Buyers
 
 ![Cohort Retention Heatmap](images/retention_trend.png)
 
-Across almost all cohorts, monthly retention in regular months is very modest, ranging between 0.3% and 0.8%. 
-
-However, looking at the diagonal values corresponding to November 2017, retention bumps up noticeably across multiple cohorts (reaching 0.5% - 0.7% even 6 to 10 months after the initial purchase). This demonstrates that store-wide promotional events are the most effective trigger for bringing dormant buyers back.
+Across almost all cohorts, monthly retention in regular months ranges between 0.3% and 0.8%, with clear diagonal spikes in November 2017 (Black Friday) across prior cohorts.
 
 ##### Finding 3: Sales Grew Rapidly and Peaked in November 2017
 
 ![Monthly GMV and Order Growth](images/monthly_gmv_growth.png)
 
-Sales steadily increased overall between 2017 and 2018. The month with the biggest sales in the data was Black Friday in November 2017, with a total merchandise transaction amount of 973,978 reals, corresponding to 7,187 orders. After this peak, monthly sales stabilized at levels much higher than before (averaging around 800k to 900k BRL per month).
+Monthly sales peaked during Black Friday in November 2017 at 973,978 BRL across 7,187 orders, then stabilized at 800k–900k BRL per month.
 
 ##### Finding 4: Two Single-Buyer Groups Generate 78% of Total Revenue
 
 ![RFM Customer Segmentation](images/rfm_segmentation.png)
 
-In the RFM customer segmentation:
-- Potential Loyalists (recent high-spenders) and About to Sleep customers (older high-spenders) each make up ~24% of users, but together they account for 78.0% of all revenue.
-- Champions (recent, repeat, high spend) represent only 1.4% of customers (1,305 people), yet they achieve the highest average spending (over 300 reais per customer).
-- Because the platform relies so heavily on single-order high-value customers, timely cross-selling before they drift away is the single most valuable growth opportunity.
+Potential Loyalists and About-to-Sleep customers together account for 78.0% of revenue, while Champions (1.4% of users, 1,305 customers) average over 300 BRL per customer.
 
-#### 4. Practical Business Takeaways
+#### 4. Practical Business Takeaways & Limitations
 
-1. Focus on complementary items: Because people rarely replace durable goods right away, the platform should recommend accessories or cross-category items within 30 to 60 days of the first purchase.
-2. Promotional campaigns work: Major discount events like Black Friday are essential for reactivating dormant accounts in low-frequency e-commerce.
+- **Takeaways**: Recommend complementary cross-category items within 30–60 days of the first durable-goods purchase, and leverage major promotional events like Black Friday to reactivate dormant accounts.
+- **Limitations**: No browsing/traffic logs, no customer acquisition cost (CAC) data, and data ends in 2018.
 
-#### 5. Project Limitations
+---
 
-1. No website traffic or browsing data: The dataset only records completed orders, so we cannot observe user browsing behavior or cart abandonment rates.
-2. Missing platform marketing cost data: There is no data on customer acquisition costs (CAC) or ad spend, making it impossible to calculate the real ROI of marketing campaigns.
-3. Early data scope: The data only goes up to the end of 2018, so it does not reflect later trends in Brazilian e-commerce or improvements in logistics.
+### Additional Coursework Repository (Assignments 01 & 02 / Labs)
+
+- **Repository**: https://github.com/wangcui92/CISC7204-MC641431-2026GitHub
+- **Highlights**: Includes *Assignment 01 Preliminary Project Proposal & Macau Tourism Carrying Capacity / CPI Analysis*, *Lab 01 Used Cars Pricing*, *Lab 02 Laptop Pricing*, and *Module 06 Practice & Final Projects*.
+
+---
 
 ### Peer Review and Improvement
 
-I asked a friend to review my portfolio draft. They gave two helpful comments:
-1. The cohort retention heatmap was hard to understand without clear notes on what the X-axis meant.
-2. They asked why the repeat purchase rate was only 3% and wondered if that indicated bad customer service.
-
-Improvement made:
-- I updated the chart explanations above to clarify that the X-axis represents months elapsed since the first order.
-- I added context explaining that Olist primarily sells durable products, where a 3% repeat rate is normal and expected.
+I asked a classmate to review my portfolio draft and made concrete improvements based on their feedback:
+1. Clarified that the cohort retention heatmap X-axis represents months elapsed since the first order.
+2. Added domain context explaining why Olist's durable-goods B2C marketplace naturally exhibits a ~1.58%–3% repeat rate.
+3. Expanded the portfolio with our finalized **Semester Project** (`48,594` frozen landmark cohort, Wilson CIs, PR-AP model comparison, sensitivity checks, and a ≤5-minute technical Demo Video walkthrough).
 
 ### Future Development
 
-In future projects, I plan to:
-- Build a visual dashboard to make reports easier for non-technical users to explore.
-- Analyze customer review texts to detect common product quality complaints.
+In future iterations, I plan to:
+- Add interactive Plotly dashboards for non-technical stakeholders.
+- Extend the Olist retention study with Cox proportional hazards survival analysis, Brazil credit-card installment (*parcelas*) features, and Portuguese review text mining.
